@@ -1,0 +1,445 @@
+---
+title: "Unit 2: Rtutorial"
+author: "Luke Stacey"
+format: html
+editor: visual
+---
+
+## Week 6: Working with Data
+
+In the previous R tutorial, we started to work on science classroom dataset. We applied the data intensive research steps to explore our data and investigate the relationship between students' grades and time-spent.
+
+Let's remember which libraries and functions we used!
+
+#### [**Your Turn:**]{.underline}
+
+Please write down one or two sentence to explain why and how we use the following libraries and functions.
+
+1.  **tidyverse:** The tidyverse is a collection of packages that help us work with data. We use it to clean, filter, select, arrange, summarize, and visualize data. It makes code more readable and organized.
+
+2.  **skimr:** The skimr package gives us a quick summary of our data. It shows counts, missing values, averages, and other helpful statistics in one view.
+
+3.  **ggplot:** is used to create graphs and visualizations. It helps us see patterns in our data like relationships and distributions.
+
+4.  **read_csv():** loads a CSV file into R. It reads the data and turns it into a tibble that we can work with.
+
+5.  **view():** opens the dataset in a spreadsheet-style window so we can look at it more closely.
+
+6.  **glimpse():** gives us a quick overview of the dataset. It shows the column names, data types, and a few values from each column.
+
+7.  **head():** shows the first six rows of a dataset.
+
+8.  **tail():** shows the last six rows of a dataset.
+
+9.  **select():** chooses specific columns from a dataset.
+
+10. **filter():** selects rows that meet certain conditions.
+
+11. **arrange():** sorts rows in order.
+
+12. **desc():** sorts values in descending order.
+
+13. **geom_histogram():** creates a histogram to show the distribution of a numeric variable.
+
+14. **geom_point():** creates a scatterplot to show the relationship between two variables.
+
+### Load the Tidyverse Package
+
+Let's start our R code along by loading the tidyverse package.
+
+```{r}
+library(tidyverse)
+
+```
+
+### Load the online science class data
+
+Now, load the online science class data from the data folder and assign your data to a new object.
+
+```{r}
+sci_classes <- read_csv("data/sci-online-classes.csv")
+
+```
+
+You loaded the data, now what should we do?
+
+```{r}
+sci_classes
+
+```
+
+#### [**Your Turn:**]{.underline}
+
+Examine the contents of sci_classes in your console. You should type the object name to the console and check that.
+
+**Question:** Is your object a tibble? How do you know?
+
+**Your response here:** Yes, my object is a tibble. I know this because when I print it in the console, it says “Rows:” and “Columns:” at the top. It also shows the data types next to each column name. That format tells me it is a tibble and not a regular data frame.
+
+**Hint:** Check the output in the console.
+
+### Check your data with different functions
+
+You can check your data with different functions. Let's remember how we use different functions to check our data.
+
+```{r}
+head(sci_classes)
+tail(sci_classes)
+glimpse(sci_classes)
+View(sci_classes)
+
+```
+
+### **Isolating Data with dplyr**
+
+We will use select() function to select the following columns from our data.
+
+-   student_id
+
+-   subject
+
+-   semester
+
+-   FinalGradeCEMS
+
+-   After selecting these columns, assign that to a new object with a name of "student_grade".
+
+```{r}
+student_grade <- sci_classes %>%
+  select(student_id, subject, semester, FinalGradeCEMS)
+
+head(student_grade)
+
+```
+
+#### [**Your Turn:**]{.underline}
+
+Examine students' grades, what did you realize about it?
+
+**Your response here:** When I looked at the grades, I noticed that some values are missing. There are NA values in the FinalGradeCEMS column. That tells me that not every student has a final grade recorded. This could mean some students dropped the class or the data was not entered.
+
+**Hint:** Check the missing data.
+
+### **Specific select**
+
+Now, we will make a specific selection.
+
+-   Select all columns except subject and semester.
+
+-   Assign to a new object with a different name.
+
+-   Examine your data frame.
+
+```{r}
+no_subject_semester <- sci_classes %>%
+  select(-subject, -semester)
+
+glimpse(no_subject_semester)
+
+```
+
+Checking the data frame:
+
+```         
+```
+
+#### [**Your Turn:**]{.underline}
+
+-   Select all columns except student_id and FinalGradeCEMS.
+
+-   Assign to a new object with a different name.
+
+-   Examine your data frame.
+
+```{r}
+remove_two <- sci_classes %>%
+  select(-student_id, -FinalGradeCEMS)
+
+glimpse(remove_two)
+
+```
+
+### **Specific select**
+
+-   Select only the columns that start with Time
+
+-   Assign to a new object with a different name.
+
+-   Use view() function to examine your data frame.
+
+```{r}
+time_columns <- sci_classes %>%
+  select(starts_with("Time"))
+
+View(time_columns)
+
+
+```
+
+#### [**Your Turn:**]{.underline}
+
+-   Select only the columns that ends with "r"
+
+-   Assign to a new object with a different name.
+
+-   Use view() function to examine your data frame.
+
+```{r}
+end_r <- sci_classes %>%
+  select(ends_with("r"))
+
+View(end_r)
+
+```
+
+### Filter Function
+
+-   Filter the sci_classes data frame for just males.
+
+-   Assign to a new object.
+
+-   Use the head() function to examine your data frame.
+
+```{r}
+males <- sci_classes %>%
+  filter(Gender == "Male")
+
+head(males)
+
+```
+
+#### [**Your Turn:**]{.underline}
+
+-   Filter the sci_classes data frame for just females.
+
+-   Assign to a new object.
+
+-   Use the tail() function to examine your data frame.
+
+```{r}
+females <- sci_classes %>%
+  filter(Gender == "Female")
+
+tail(females)
+
+```
+
+Let's try filter function with two arguments now.
+
+-   Filter the sci_classes data frame for students whose
+
+-   percentage_earned is greater than 0.8
+
+-   Assign to a new object.
+
+-   Use the tail() function to examine your data frame. 
+
+```{r}
+high_scores <- sci_classes %>%
+  filter(percentage_earned > 0.8)
+
+tail(high_scores)
+
+
+```
+
+[**Your Turn:**]{.underline}
+
+Filter the sci_classes data frame for students whose
+
+-   percentage_earned is smaller or equal to 0.6
+
+-   Assign to a new object.
+
+-   Use the head() function to examine your data frame. 
+
+```{r}
+low_scores <- sci_classes %>%
+  filter(percentage_earned <= 0.6)
+
+head(low_scores)
+
+
+```
+
+Let's use filter () function for the missing data.
+
+-   Filter the sci_classes data frame so rows with 
+
+-   NA for points earned are removed.
+
+-   Assign to a new object.
+
+-   Use the glimpse() function to examine your data frame.
+
+```{r}
+no_missing <- sci_classes %>%
+  filter(!is.na(percentage_earned))
+
+glimpse(no_missing)
+
+```
+
+Filter the sci_classes data for the following subjects:
+
+-   BioA
+
+-   PhysA
+
+-   OcnA
+
+-   Assign to a new object with a different name.
+
+-   Use the summary() function to examine your data frame.
+
+```{r}
+selected_subjects <- sci_classes %>%
+  filter(subject %in% c("BioA", "PhysA", "OcnA"))
+
+summary(selected_subjects)
+
+```
+
+### Arrange () Function
+
+Let's recall how we were using the arrange () function for our dataset.
+
+-   Arrange sci_classes by subject subject then 
+
+-   percentage_earned in descending order.
+
+-   Assign to a new object.
+
+-   Use the str() function to examine your data frame.
+
+```{r}
+arranged_data <- sci_classes %>%
+  arrange(subject, desc(percentage_earned))
+
+str(arranged_data)
+
+```
+
+## %\>% Pipe Operator
+
+Using sci_classes data and the %\>% pipe operator:
+
+-   Select subject, section, time spent in hours and final course grade.
+
+-   Filter for students in OcnA courses with grades greater than or equal to 60.
+
+-   Arrange grades by section in descending order.
+
+-   Assign to a new object.
+
+Examine the contents using a method of your choosing.
+
+```{r}
+pipe_data <- sci_classes %>%
+  select(subject, section, TimeSpent, FinalGradeCEMS) %>%
+  filter(FinalGradeCEMS >= 60) %>%
+  arrange(desc(section))
+
+head(pipe_data)
+
+```
+
+### Deriving info with dplyr
+
+We will practice summarise () and group_by () functions now.
+
+### Summarise () Function
+
+Using sci_classes data and the summarise() function:
+
+-   Get a distinct count of course ids.
+
+-   Use the %\>% operator
+
+```{r}
+sci_classes %>%
+  summarise(distinct_courses = n_distinct(course_id))
+
+```
+
+-   Get a distinct count of course ids.
+
+-   Use the \|\> operator
+
+```{r}
+sci_classes |>
+  summarise(distinct_courses = n_distinct(course_id))
+
+```
+
+### Group_by () Function
+
+Using the sci_classes data and the pipe operator.
+
+-   Filter final grades to remove NAs.
+
+-   Group your data by subject and gender.
+
+-   Summarise your data to calculate the following stats:
+
+-   total number of students
+
+-   mean final grade
+
+-   mean time spent in the course
+
+-   Assign to a new object
+
+-   Examine the contents using a method of your choosing.
+
+```{r}
+summary_by_subject <- sci_classes %>%
+  filter(!is.na(FinalGradeCEMS)) %>%
+  group_by(subject) %>%
+  summarise(
+    student_count = n(),
+    mean_final_grade = mean(FinalGradeCEMS),
+    mean_time_spent = mean(TimeSpent)
+  )
+
+summary_by_subject
+
+
+```
+
+### Mutate () Function
+
+Replace the dashed lines in the following code to;
+
+-   Create a new variable called score that is the product of percentage earned and 100
+
+-   Create a faceted scatter plot with hours spent in the course on the x-axis, score on the y-axis, and point colored by gender.
+
+-   Include an alpha value to your graph.
+
+```{r eval=FALSE}
+sci_classes %>%
+  mutate(score = percentage_earned * FinalGradeCEMS) %>%
+  ggplot(aes(x = TimeSpent, y = score, color = Gender)) +
+  geom_point(alpha = 0.6)
+
+
+```
+
+## Final Step:
+
+You are almost done, all you need to is to render your file and publish it in one of the following platform.
+
+#### [**Your Turn:**]{.underline}
+
+**Render File:** For now, we will wrap up this work by converting our work into a webpage that can be used to communicate your learning and demonstrate some of your new R skills. To do so, you will need to "render" your document by clicking the Render button in the menu bar at that the top of this file. This will do two things; it will:
+
+1.  check through all your code for any errors; and,
+
+2.  create a file in your directory that you can use to share you work through [Posit Cloud](https://posit.cloud/learn/guide#publish-from-cloud), [RPubs](https://rpubs.com "RPubs") , [GitHub Pages](https://pages.github.com "GitHub Pages"), [Quarto Pub](https://quartopub.com "Quarto Pub"), or other methods.
+
+3.  Submit your link to the Blackboard!
+
+Now that you've finished your Rtutorial study, scroll back to the very top of this Quarto Document and change the author: "YOUR NAME HERE" to your actual name surrounded by quotation marks like so: author: "Dr. Cansu Tatar".
+
+#### 

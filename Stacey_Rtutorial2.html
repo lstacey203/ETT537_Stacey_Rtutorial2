@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Luke Stacey">
+
+<title>Unit 2: Rtutorial</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Stacey_Rtutorial2_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Stacey_Rtutorial2_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Stacey_Rtutorial2_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Stacey_Rtutorial2_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="Stacey_Rtutorial2_files/libs/quarto-html/popper.min.js"></script>
+<script src="Stacey_Rtutorial2_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Stacey_Rtutorial2_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Stacey_Rtutorial2_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Stacey_Rtutorial2_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Stacey_Rtutorial2_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Stacey_Rtutorial2_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Stacey_Rtutorial2_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Unit 2: Rtutorial</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Luke Stacey </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="week-6-working-with-data" class="level2">
+<h2 class="anchored" data-anchor-id="week-6-working-with-data">Week 6: Working with Data</h2>
+<p>In the previous R tutorial, we started to work on science classroom dataset. We applied the data intensive research steps to explore our data and investigate the relationship between students’ grades and time-spent.</p>
+<p>Let’s remember which libraries and functions we used!</p>
+<section id="your-turn" class="level4">
+<h4 class="anchored" data-anchor-id="your-turn"><u><strong>Your Turn:</strong></u></h4>
+<p>Please write down one or two sentence to explain why and how we use the following libraries and functions.</p>
+<ol type="1">
+<li><p><strong>tidyverse:</strong> The tidyverse is a collection of packages that help us work with data. We use it to clean, filter, select, arrange, summarize, and visualize data. It makes code more readable and organized.</p></li>
+<li><p><strong>skimr:</strong> The skimr package gives us a quick summary of our data. It shows counts, missing values, averages, and other helpful statistics in one view.</p></li>
+<li><p><strong>ggplot:</strong> is used to create graphs and visualizations. It helps us see patterns in our data like relationships and distributions.</p></li>
+<li><p><strong>read_csv():</strong> loads a CSV file into R. It reads the data and turns it into a tibble that we can work with.</p></li>
+<li><p><strong>view():</strong> opens the dataset in a spreadsheet-style window so we can look at it more closely.</p></li>
+<li><p><strong>glimpse():</strong> gives us a quick overview of the dataset. It shows the column names, data types, and a few values from each column.</p></li>
+<li><p><strong>head():</strong> shows the first six rows of a dataset.</p></li>
+<li><p><strong>tail():</strong> shows the last six rows of a dataset.</p></li>
+<li><p><strong>select():</strong> chooses specific columns from a dataset.</p></li>
+<li><p><strong>filter():</strong> selects rows that meet certain conditions.</p></li>
+<li><p><strong>arrange():</strong> sorts rows in order.</p></li>
+<li><p><strong>desc():</strong> sorts values in descending order.</p></li>
+<li><p><strong>geom_histogram():</strong> creates a histogram to show the distribution of a numeric variable.</p></li>
+<li><p><strong>geom_point():</strong> creates a scatterplot to show the relationship between two variables.</p></li>
+</ol>
+</section>
+<section id="load-the-tidyverse-package" class="level3">
+<h3 class="anchored" data-anchor-id="load-the-tidyverse-package">Load the Tidyverse Package</h3>
+<p>Let’s start our R code along by loading the tidyverse package.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.6
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+</div>
+</section>
+<section id="load-the-online-science-class-data" class="level3">
+<h3 class="anchored" data-anchor-id="load-the-online-science-class-data">Load the online science class data</h3>
+<p>Now, load the online science class data from the data folder and assign your data to a new object.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sci_classes <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/sci-online-classes.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 603 Columns: 30
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr  (6): course_id, subject, semester, section, Gradebook_Item, Gender
+dbl (23): student_id, total_points_possible, total_points_earned, percentage...
+lgl  (1): Grade_Category
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+</div>
+<p>You loaded the data, now what should we do?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sci_classes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 603 × 30
+   student_id course_id     total_points_possible total_points_earned
+        &lt;dbl&gt; &lt;chr&gt;                         &lt;dbl&gt;               &lt;dbl&gt;
+ 1      43146 FrScA-S216-02                  3280                2220
+ 2      44638 OcnA-S116-01                   3531                2672
+ 3      47448 FrScA-S216-01                  2870                1897
+ 4      47979 OcnA-S216-01                   4562                3090
+ 5      48797 PhysA-S116-01                  2207                1910
+ 6      51943 FrScA-S216-03                  4208                3596
+ 7      52326 AnPhA-S216-01                  4325                2255
+ 8      52446 PhysA-S116-01                  2086                1719
+ 9      53447 FrScA-S116-01                  4655                3149
+10      53475 FrScA-S116-02                  1710                1402
+# ℹ 593 more rows
+# ℹ 26 more variables: percentage_earned &lt;dbl&gt;, subject &lt;chr&gt;, semester &lt;chr&gt;,
+#   section &lt;chr&gt;, Gradebook_Item &lt;chr&gt;, Grade_Category &lt;lgl&gt;,
+#   FinalGradeCEMS &lt;dbl&gt;, Points_Possible &lt;dbl&gt;, Points_Earned &lt;dbl&gt;,
+#   Gender &lt;chr&gt;, q1 &lt;dbl&gt;, q2 &lt;dbl&gt;, q3 &lt;dbl&gt;, q4 &lt;dbl&gt;, q5 &lt;dbl&gt;, q6 &lt;dbl&gt;,
+#   q7 &lt;dbl&gt;, q8 &lt;dbl&gt;, q9 &lt;dbl&gt;, q10 &lt;dbl&gt;, TimeSpent &lt;dbl&gt;,
+#   TimeSpent_hours &lt;dbl&gt;, TimeSpent_std &lt;dbl&gt;, int &lt;dbl&gt;, pc &lt;dbl&gt;, uv &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<section id="your-turn-1" class="level4">
+<h4 class="anchored" data-anchor-id="your-turn-1"><u><strong>Your Turn:</strong></u></h4>
+<p>Examine the contents of sci_classes in your console. You should type the object name to the console and check that.</p>
+<p><strong>Question:</strong> Is your object a tibble? How do you know?</p>
+<p><strong>Your response here:</strong> Yes, my object is a tibble. I know this because when I print it in the console, it says “Rows:” and “Columns:” at the top. It also shows the data types next to each column name. That format tells me it is a tibble and not a regular data frame.</p>
+<p><strong>Hint:</strong> Check the output in the console.</p>
+</section>
+</section>
+<section id="check-your-data-with-different-functions" class="level3">
+<h3 class="anchored" data-anchor-id="check-your-data-with-different-functions">Check your data with different functions</h3>
+<p>You can check your data with different functions. Let’s remember how we use different functions to check our data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sci_classes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 30
+  student_id course_id     total_points_possible total_points_earned
+       &lt;dbl&gt; &lt;chr&gt;                         &lt;dbl&gt;               &lt;dbl&gt;
+1      43146 FrScA-S216-02                  3280                2220
+2      44638 OcnA-S116-01                   3531                2672
+3      47448 FrScA-S216-01                  2870                1897
+4      47979 OcnA-S216-01                   4562                3090
+5      48797 PhysA-S116-01                  2207                1910
+6      51943 FrScA-S216-03                  4208                3596
+# ℹ 26 more variables: percentage_earned &lt;dbl&gt;, subject &lt;chr&gt;, semester &lt;chr&gt;,
+#   section &lt;chr&gt;, Gradebook_Item &lt;chr&gt;, Grade_Category &lt;lgl&gt;,
+#   FinalGradeCEMS &lt;dbl&gt;, Points_Possible &lt;dbl&gt;, Points_Earned &lt;dbl&gt;,
+#   Gender &lt;chr&gt;, q1 &lt;dbl&gt;, q2 &lt;dbl&gt;, q3 &lt;dbl&gt;, q4 &lt;dbl&gt;, q5 &lt;dbl&gt;, q6 &lt;dbl&gt;,
+#   q7 &lt;dbl&gt;, q8 &lt;dbl&gt;, q9 &lt;dbl&gt;, q10 &lt;dbl&gt;, TimeSpent &lt;dbl&gt;,
+#   TimeSpent_hours &lt;dbl&gt;, TimeSpent_std &lt;dbl&gt;, int &lt;dbl&gt;, pc &lt;dbl&gt;, uv &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(sci_classes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 30
+  student_id course_id     total_points_possible total_points_earned
+       &lt;dbl&gt; &lt;chr&gt;                         &lt;dbl&gt;               &lt;dbl&gt;
+1      97150 PhysA-S216-01                  2710                1803
+2      97265 PhysA-S216-01                  3101                2078
+3      97272 OcnA-S216-01                   2872                1733
+4      97374 BioA-S216-01                   8586                6978
+5      97386 BioA-S216-01                   2761                1937
+6      97441 FrScA-S216-02                  2607                2205
+# ℹ 26 more variables: percentage_earned &lt;dbl&gt;, subject &lt;chr&gt;, semester &lt;chr&gt;,
+#   section &lt;chr&gt;, Gradebook_Item &lt;chr&gt;, Grade_Category &lt;lgl&gt;,
+#   FinalGradeCEMS &lt;dbl&gt;, Points_Possible &lt;dbl&gt;, Points_Earned &lt;dbl&gt;,
+#   Gender &lt;chr&gt;, q1 &lt;dbl&gt;, q2 &lt;dbl&gt;, q3 &lt;dbl&gt;, q4 &lt;dbl&gt;, q5 &lt;dbl&gt;, q6 &lt;dbl&gt;,
+#   q7 &lt;dbl&gt;, q8 &lt;dbl&gt;, q9 &lt;dbl&gt;, q10 &lt;dbl&gt;, TimeSpent &lt;dbl&gt;,
+#   TimeSpent_hours &lt;dbl&gt;, TimeSpent_std &lt;dbl&gt;, int &lt;dbl&gt;, pc &lt;dbl&gt;, uv &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(sci_classes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 603
+Columns: 30
+$ student_id            &lt;dbl&gt; 43146, 44638, 47448, 47979, 48797, 51943, 52326,…
+$ course_id             &lt;chr&gt; "FrScA-S216-02", "OcnA-S116-01", "FrScA-S216-01"…
+$ total_points_possible &lt;dbl&gt; 3280, 3531, 2870, 4562, 2207, 4208, 4325, 2086, …
+$ total_points_earned   &lt;dbl&gt; 2220, 2672, 1897, 3090, 1910, 3596, 2255, 1719, …
+$ percentage_earned     &lt;dbl&gt; 0.6768293, 0.7567261, 0.6609756, 0.6773345, 0.86…
+$ subject               &lt;chr&gt; "FrScA", "OcnA", "FrScA", "OcnA", "PhysA", "FrSc…
+$ semester              &lt;chr&gt; "S216", "S116", "S216", "S216", "S116", "S216", …
+$ section               &lt;chr&gt; "02", "01", "01", "01", "01", "03", "01", "01", …
+$ Gradebook_Item        &lt;chr&gt; "POINTS EARNED &amp; TOTAL COURSE POINTS", "ATTEMPTE…
+$ Grade_Category        &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ FinalGradeCEMS        &lt;dbl&gt; 93.45372, 81.70184, 88.48758, 81.85260, 84.00000…
+$ Points_Possible       &lt;dbl&gt; 5, 10, 10, 5, 438, 5, 10, 10, 443, 5, 12, 10, 5,…
+$ Points_Earned         &lt;dbl&gt; NA, 10.00, NA, 4.00, 399.00, NA, NA, 10.00, 425.…
+$ Gender                &lt;chr&gt; "M", "F", "M", "M", "F", "F", "M", "F", "F", "M"…
+$ q1                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 4, 3, 5, NA,…
+$ q2                    &lt;dbl&gt; 4, 4, 4, 5, 3, NA, 5, 3, 3, NA, NA, 5, 3, 3, NA,…
+$ q3                    &lt;dbl&gt; 4, 3, 4, 3, 3, NA, 3, 3, 3, NA, NA, 3, 3, 5, NA,…
+$ q4                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 5, 3, 5, NA,…
+$ q5                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 5, 4, 5, NA,…
+$ q6                    &lt;dbl&gt; 5, 4, 4, 5, 4, NA, 5, 4, 3, NA, NA, 5, 3, 5, NA,…
+$ q7                    &lt;dbl&gt; 5, 4, 4, 4, 4, NA, 4, 3, 3, NA, NA, 5, 3, 5, NA,…
+$ q8                    &lt;dbl&gt; 5, 5, 5, 5, 4, NA, 5, 3, 4, NA, NA, 4, 3, 5, NA,…
+$ q9                    &lt;dbl&gt; 4, 4, 3, 5, NA, NA, 5, 3, 2, NA, NA, 5, 2, 2, NA…
+$ q10                   &lt;dbl&gt; 5, 4, 5, 5, 3, NA, 5, 3, 5, NA, NA, 4, 4, 5, NA,…
+$ TimeSpent             &lt;dbl&gt; 1555.1667, 1382.7001, 860.4335, 1598.6166, 1481.…
+$ TimeSpent_hours       &lt;dbl&gt; 25.91944500, 23.04500167, 14.34055833, 26.643610…
+$ TimeSpent_std         &lt;dbl&gt; -0.18051496, -0.30780313, -0.69325954, -0.148446…
+$ int                   &lt;dbl&gt; 5.0, 4.2, 5.0, 5.0, 3.8, 4.6, 5.0, 3.0, 4.2, NA,…
+$ pc                    &lt;dbl&gt; 4.50, 3.50, 4.00, 3.50, 3.50, 4.00, 3.50, 3.00, …
+$ uv                    &lt;dbl&gt; 4.333333, 4.000000, 3.666667, 5.000000, 3.500000…</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(sci_classes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="isolating-data-with-dplyr" class="level3">
+<h3 class="anchored" data-anchor-id="isolating-data-with-dplyr"><strong>Isolating Data with dplyr</strong></h3>
+<p>We will use select() function to select the following columns from our data.</p>
+<ul>
+<li><p>student_id</p></li>
+<li><p>subject</p></li>
+<li><p>semester</p></li>
+<li><p>FinalGradeCEMS</p></li>
+<li><p>After selecting these columns, assign that to a new object with a name of “student_grade”.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>student_grade <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(student_id, subject, semester, FinalGradeCEMS)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(student_grade)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  student_id subject semester FinalGradeCEMS
+       &lt;dbl&gt; &lt;chr&gt;   &lt;chr&gt;             &lt;dbl&gt;
+1      43146 FrScA   S216               93.5
+2      44638 OcnA    S116               81.7
+3      47448 FrScA   S216               88.5
+4      47979 OcnA    S216               81.9
+5      48797 PhysA   S116               84  
+6      51943 FrScA   S216               NA  </code></pre>
+</div>
+</div>
+<section id="your-turn-2" class="level4">
+<h4 class="anchored" data-anchor-id="your-turn-2"><u><strong>Your Turn:</strong></u></h4>
+<p>Examine students’ grades, what did you realize about it?</p>
+<p><strong>Your response here:</strong> When I looked at the grades, I noticed that some values are missing. There are NA values in the FinalGradeCEMS column. That tells me that not every student has a final grade recorded. This could mean some students dropped the class or the data was not entered.</p>
+<p><strong>Hint:</strong> Check the missing data.</p>
+</section>
+</section>
+<section id="specific-select" class="level3">
+<h3 class="anchored" data-anchor-id="specific-select"><strong>Specific select</strong></h3>
+<p>Now, we will make a specific selection.</p>
+<ul>
+<li><p>Select all columns except subject and semester.</p></li>
+<li><p>Assign to a new object with a different name.</p></li>
+<li><p>Examine your data frame.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>no_subject_semester <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>subject, <span class="sc">-</span>semester)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(no_subject_semester)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 603
+Columns: 28
+$ student_id            &lt;dbl&gt; 43146, 44638, 47448, 47979, 48797, 51943, 52326,…
+$ course_id             &lt;chr&gt; "FrScA-S216-02", "OcnA-S116-01", "FrScA-S216-01"…
+$ total_points_possible &lt;dbl&gt; 3280, 3531, 2870, 4562, 2207, 4208, 4325, 2086, …
+$ total_points_earned   &lt;dbl&gt; 2220, 2672, 1897, 3090, 1910, 3596, 2255, 1719, …
+$ percentage_earned     &lt;dbl&gt; 0.6768293, 0.7567261, 0.6609756, 0.6773345, 0.86…
+$ section               &lt;chr&gt; "02", "01", "01", "01", "01", "03", "01", "01", …
+$ Gradebook_Item        &lt;chr&gt; "POINTS EARNED &amp; TOTAL COURSE POINTS", "ATTEMPTE…
+$ Grade_Category        &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ FinalGradeCEMS        &lt;dbl&gt; 93.45372, 81.70184, 88.48758, 81.85260, 84.00000…
+$ Points_Possible       &lt;dbl&gt; 5, 10, 10, 5, 438, 5, 10, 10, 443, 5, 12, 10, 5,…
+$ Points_Earned         &lt;dbl&gt; NA, 10.00, NA, 4.00, 399.00, NA, NA, 10.00, 425.…
+$ Gender                &lt;chr&gt; "M", "F", "M", "M", "F", "F", "M", "F", "F", "M"…
+$ q1                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 4, 3, 5, NA,…
+$ q2                    &lt;dbl&gt; 4, 4, 4, 5, 3, NA, 5, 3, 3, NA, NA, 5, 3, 3, NA,…
+$ q3                    &lt;dbl&gt; 4, 3, 4, 3, 3, NA, 3, 3, 3, NA, NA, 3, 3, 5, NA,…
+$ q4                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 5, 3, 5, NA,…
+$ q5                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 5, 4, 5, NA,…
+$ q6                    &lt;dbl&gt; 5, 4, 4, 5, 4, NA, 5, 4, 3, NA, NA, 5, 3, 5, NA,…
+$ q7                    &lt;dbl&gt; 5, 4, 4, 4, 4, NA, 4, 3, 3, NA, NA, 5, 3, 5, NA,…
+$ q8                    &lt;dbl&gt; 5, 5, 5, 5, 4, NA, 5, 3, 4, NA, NA, 4, 3, 5, NA,…
+$ q9                    &lt;dbl&gt; 4, 4, 3, 5, NA, NA, 5, 3, 2, NA, NA, 5, 2, 2, NA…
+$ q10                   &lt;dbl&gt; 5, 4, 5, 5, 3, NA, 5, 3, 5, NA, NA, 4, 4, 5, NA,…
+$ TimeSpent             &lt;dbl&gt; 1555.1667, 1382.7001, 860.4335, 1598.6166, 1481.…
+$ TimeSpent_hours       &lt;dbl&gt; 25.91944500, 23.04500167, 14.34055833, 26.643610…
+$ TimeSpent_std         &lt;dbl&gt; -0.18051496, -0.30780313, -0.69325954, -0.148446…
+$ int                   &lt;dbl&gt; 5.0, 4.2, 5.0, 5.0, 3.8, 4.6, 5.0, 3.0, 4.2, NA,…
+$ pc                    &lt;dbl&gt; 4.50, 3.50, 4.00, 3.50, 3.50, 4.00, 3.50, 3.00, …
+$ uv                    &lt;dbl&gt; 4.333333, 4.000000, 3.666667, 5.000000, 3.500000…</code></pre>
+</div>
+</div>
+<p>Checking the data frame:</p>
+<pre><code></code></pre>
+<section id="your-turn-3" class="level4">
+<h4 class="anchored" data-anchor-id="your-turn-3"><u><strong>Your Turn:</strong></u></h4>
+<ul>
+<li><p>Select all columns except student_id and FinalGradeCEMS.</p></li>
+<li><p>Assign to a new object with a different name.</p></li>
+<li><p>Examine your data frame.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>remove_two <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>student_id, <span class="sc">-</span>FinalGradeCEMS)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(remove_two)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 603
+Columns: 28
+$ course_id             &lt;chr&gt; "FrScA-S216-02", "OcnA-S116-01", "FrScA-S216-01"…
+$ total_points_possible &lt;dbl&gt; 3280, 3531, 2870, 4562, 2207, 4208, 4325, 2086, …
+$ total_points_earned   &lt;dbl&gt; 2220, 2672, 1897, 3090, 1910, 3596, 2255, 1719, …
+$ percentage_earned     &lt;dbl&gt; 0.6768293, 0.7567261, 0.6609756, 0.6773345, 0.86…
+$ subject               &lt;chr&gt; "FrScA", "OcnA", "FrScA", "OcnA", "PhysA", "FrSc…
+$ semester              &lt;chr&gt; "S216", "S116", "S216", "S216", "S116", "S216", …
+$ section               &lt;chr&gt; "02", "01", "01", "01", "01", "03", "01", "01", …
+$ Gradebook_Item        &lt;chr&gt; "POINTS EARNED &amp; TOTAL COURSE POINTS", "ATTEMPTE…
+$ Grade_Category        &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ Points_Possible       &lt;dbl&gt; 5, 10, 10, 5, 438, 5, 10, 10, 443, 5, 12, 10, 5,…
+$ Points_Earned         &lt;dbl&gt; NA, 10.00, NA, 4.00, 399.00, NA, NA, 10.00, 425.…
+$ Gender                &lt;chr&gt; "M", "F", "M", "M", "F", "F", "M", "F", "F", "M"…
+$ q1                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 4, 3, 5, NA,…
+$ q2                    &lt;dbl&gt; 4, 4, 4, 5, 3, NA, 5, 3, 3, NA, NA, 5, 3, 3, NA,…
+$ q3                    &lt;dbl&gt; 4, 3, 4, 3, 3, NA, 3, 3, 3, NA, NA, 3, 3, 5, NA,…
+$ q4                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 5, 3, 5, NA,…
+$ q5                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 5, 4, 5, NA,…
+$ q6                    &lt;dbl&gt; 5, 4, 4, 5, 4, NA, 5, 4, 3, NA, NA, 5, 3, 5, NA,…
+$ q7                    &lt;dbl&gt; 5, 4, 4, 4, 4, NA, 4, 3, 3, NA, NA, 5, 3, 5, NA,…
+$ q8                    &lt;dbl&gt; 5, 5, 5, 5, 4, NA, 5, 3, 4, NA, NA, 4, 3, 5, NA,…
+$ q9                    &lt;dbl&gt; 4, 4, 3, 5, NA, NA, 5, 3, 2, NA, NA, 5, 2, 2, NA…
+$ q10                   &lt;dbl&gt; 5, 4, 5, 5, 3, NA, 5, 3, 5, NA, NA, 4, 4, 5, NA,…
+$ TimeSpent             &lt;dbl&gt; 1555.1667, 1382.7001, 860.4335, 1598.6166, 1481.…
+$ TimeSpent_hours       &lt;dbl&gt; 25.91944500, 23.04500167, 14.34055833, 26.643610…
+$ TimeSpent_std         &lt;dbl&gt; -0.18051496, -0.30780313, -0.69325954, -0.148446…
+$ int                   &lt;dbl&gt; 5.0, 4.2, 5.0, 5.0, 3.8, 4.6, 5.0, 3.0, 4.2, NA,…
+$ pc                    &lt;dbl&gt; 4.50, 3.50, 4.00, 3.50, 3.50, 4.00, 3.50, 3.00, …
+$ uv                    &lt;dbl&gt; 4.333333, 4.000000, 3.666667, 5.000000, 3.500000…</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="specific-select-1" class="level3">
+<h3 class="anchored" data-anchor-id="specific-select-1"><strong>Specific select</strong></h3>
+<ul>
+<li><p>Select only the columns that start with Time</p></li>
+<li><p>Assign to a new object with a different name.</p></li>
+<li><p>Use view() function to examine your data frame.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>time_columns <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">"Time"</span>))</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(time_columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="your-turn-4" class="level4">
+<h4 class="anchored" data-anchor-id="your-turn-4"><u><strong>Your Turn:</strong></u></h4>
+<ul>
+<li><p>Select only the columns that ends with “r”</p></li>
+<li><p>Assign to a new object with a different name.</p></li>
+<li><p>Use view() function to examine your data frame.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>end_r <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">ends_with</span>(<span class="st">"r"</span>))</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(end_r)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="filter-function" class="level3">
+<h3 class="anchored" data-anchor-id="filter-function">Filter Function</h3>
+<ul>
+<li><p>Filter the sci_classes data frame for just males.</p></li>
+<li><p>Assign to a new object.</p></li>
+<li><p>Use the head() function to examine your data frame.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>males <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Gender <span class="sc">==</span> <span class="st">"Male"</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(males)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 0 × 30
+# ℹ 30 variables: student_id &lt;dbl&gt;, course_id &lt;chr&gt;,
+#   total_points_possible &lt;dbl&gt;, total_points_earned &lt;dbl&gt;,
+#   percentage_earned &lt;dbl&gt;, subject &lt;chr&gt;, semester &lt;chr&gt;, section &lt;chr&gt;,
+#   Gradebook_Item &lt;chr&gt;, Grade_Category &lt;lgl&gt;, FinalGradeCEMS &lt;dbl&gt;,
+#   Points_Possible &lt;dbl&gt;, Points_Earned &lt;dbl&gt;, Gender &lt;chr&gt;, q1 &lt;dbl&gt;,
+#   q2 &lt;dbl&gt;, q3 &lt;dbl&gt;, q4 &lt;dbl&gt;, q5 &lt;dbl&gt;, q6 &lt;dbl&gt;, q7 &lt;dbl&gt;, q8 &lt;dbl&gt;,
+#   q9 &lt;dbl&gt;, q10 &lt;dbl&gt;, TimeSpent &lt;dbl&gt;, TimeSpent_hours &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<section id="your-turn-5" class="level4">
+<h4 class="anchored" data-anchor-id="your-turn-5"><u><strong>Your Turn:</strong></u></h4>
+<ul>
+<li><p>Filter the sci_classes data frame for just females.</p></li>
+<li><p>Assign to a new object.</p></li>
+<li><p>Use the tail() function to examine your data frame.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>females <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Gender <span class="sc">==</span> <span class="st">"Female"</span>)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(females)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 0 × 30
+# ℹ 30 variables: student_id &lt;dbl&gt;, course_id &lt;chr&gt;,
+#   total_points_possible &lt;dbl&gt;, total_points_earned &lt;dbl&gt;,
+#   percentage_earned &lt;dbl&gt;, subject &lt;chr&gt;, semester &lt;chr&gt;, section &lt;chr&gt;,
+#   Gradebook_Item &lt;chr&gt;, Grade_Category &lt;lgl&gt;, FinalGradeCEMS &lt;dbl&gt;,
+#   Points_Possible &lt;dbl&gt;, Points_Earned &lt;dbl&gt;, Gender &lt;chr&gt;, q1 &lt;dbl&gt;,
+#   q2 &lt;dbl&gt;, q3 &lt;dbl&gt;, q4 &lt;dbl&gt;, q5 &lt;dbl&gt;, q6 &lt;dbl&gt;, q7 &lt;dbl&gt;, q8 &lt;dbl&gt;,
+#   q9 &lt;dbl&gt;, q10 &lt;dbl&gt;, TimeSpent &lt;dbl&gt;, TimeSpent_hours &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<p>Let’s try filter function with two arguments now.</p>
+<ul>
+<li><p>Filter the sci_classes data frame for students whose</p></li>
+<li><p>percentage_earned is greater than 0.8</p></li>
+<li><p>Assign to a new object.</p></li>
+<li><p>Use the tail() function to examine your data frame.&nbsp;</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>high_scores <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(percentage_earned <span class="sc">&gt;</span> <span class="fl">0.8</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(high_scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 30
+  student_id course_id     total_points_possible total_points_earned
+       &lt;dbl&gt; &lt;chr&gt;                         &lt;dbl&gt;               &lt;dbl&gt;
+1      96856 OcnA-S216-01                   9630                8110
+2      96871 AnPhA-S216-02                  3012                2560
+3      96950 BioA-S216-01                   6190                4970
+4      97006 OcnA-S216-01                   3922                3209
+5      97374 BioA-S216-01                   8586                6978
+6      97441 FrScA-S216-02                  2607                2205
+# ℹ 26 more variables: percentage_earned &lt;dbl&gt;, subject &lt;chr&gt;, semester &lt;chr&gt;,
+#   section &lt;chr&gt;, Gradebook_Item &lt;chr&gt;, Grade_Category &lt;lgl&gt;,
+#   FinalGradeCEMS &lt;dbl&gt;, Points_Possible &lt;dbl&gt;, Points_Earned &lt;dbl&gt;,
+#   Gender &lt;chr&gt;, q1 &lt;dbl&gt;, q2 &lt;dbl&gt;, q3 &lt;dbl&gt;, q4 &lt;dbl&gt;, q5 &lt;dbl&gt;, q6 &lt;dbl&gt;,
+#   q7 &lt;dbl&gt;, q8 &lt;dbl&gt;, q9 &lt;dbl&gt;, q10 &lt;dbl&gt;, TimeSpent &lt;dbl&gt;,
+#   TimeSpent_hours &lt;dbl&gt;, TimeSpent_std &lt;dbl&gt;, int &lt;dbl&gt;, pc &lt;dbl&gt;, uv &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p><u><strong>Your Turn:</strong></u></p>
+<p>Filter the sci_classes data frame for students whose</p>
+<ul>
+<li><p>percentage_earned is smaller or equal to 0.6</p></li>
+<li><p>Assign to a new object.</p></li>
+<li><p>Use the head() function to examine your data frame.&nbsp;</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>low_scores <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(percentage_earned <span class="sc">&lt;=</span> <span class="fl">0.6</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(low_scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 30
+  student_id course_id     total_points_possible total_points_earned
+       &lt;dbl&gt; &lt;chr&gt;                         &lt;dbl&gt;               &lt;dbl&gt;
+1      52326 AnPhA-S216-01                  4325                2255
+2      65116 FrScA-S216-01                  4320                2326
+3      77067 FrScA-S216-02                  3272                1896
+4      78153 PhysA-S216-01                  6530                3702
+5      84749 AnPhA-T116-01                  4543                2646
+6      84794 BioA-T116-01                   2787                1439
+# ℹ 26 more variables: percentage_earned &lt;dbl&gt;, subject &lt;chr&gt;, semester &lt;chr&gt;,
+#   section &lt;chr&gt;, Gradebook_Item &lt;chr&gt;, Grade_Category &lt;lgl&gt;,
+#   FinalGradeCEMS &lt;dbl&gt;, Points_Possible &lt;dbl&gt;, Points_Earned &lt;dbl&gt;,
+#   Gender &lt;chr&gt;, q1 &lt;dbl&gt;, q2 &lt;dbl&gt;, q3 &lt;dbl&gt;, q4 &lt;dbl&gt;, q5 &lt;dbl&gt;, q6 &lt;dbl&gt;,
+#   q7 &lt;dbl&gt;, q8 &lt;dbl&gt;, q9 &lt;dbl&gt;, q10 &lt;dbl&gt;, TimeSpent &lt;dbl&gt;,
+#   TimeSpent_hours &lt;dbl&gt;, TimeSpent_std &lt;dbl&gt;, int &lt;dbl&gt;, pc &lt;dbl&gt;, uv &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>Let’s use filter () function for the missing data.</p>
+<ul>
+<li><p>Filter the sci_classes data frame so rows with&nbsp;</p></li>
+<li><p>NA for points earned are removed.</p></li>
+<li><p>Assign to a new object.</p></li>
+<li><p>Use the glimpse() function to examine your data frame.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>no_missing <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(percentage_earned))</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(no_missing)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 603
+Columns: 30
+$ student_id            &lt;dbl&gt; 43146, 44638, 47448, 47979, 48797, 51943, 52326,…
+$ course_id             &lt;chr&gt; "FrScA-S216-02", "OcnA-S116-01", "FrScA-S216-01"…
+$ total_points_possible &lt;dbl&gt; 3280, 3531, 2870, 4562, 2207, 4208, 4325, 2086, …
+$ total_points_earned   &lt;dbl&gt; 2220, 2672, 1897, 3090, 1910, 3596, 2255, 1719, …
+$ percentage_earned     &lt;dbl&gt; 0.6768293, 0.7567261, 0.6609756, 0.6773345, 0.86…
+$ subject               &lt;chr&gt; "FrScA", "OcnA", "FrScA", "OcnA", "PhysA", "FrSc…
+$ semester              &lt;chr&gt; "S216", "S116", "S216", "S216", "S116", "S216", …
+$ section               &lt;chr&gt; "02", "01", "01", "01", "01", "03", "01", "01", …
+$ Gradebook_Item        &lt;chr&gt; "POINTS EARNED &amp; TOTAL COURSE POINTS", "ATTEMPTE…
+$ Grade_Category        &lt;lgl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, …
+$ FinalGradeCEMS        &lt;dbl&gt; 93.45372, 81.70184, 88.48758, 81.85260, 84.00000…
+$ Points_Possible       &lt;dbl&gt; 5, 10, 10, 5, 438, 5, 10, 10, 443, 5, 12, 10, 5,…
+$ Points_Earned         &lt;dbl&gt; NA, 10.00, NA, 4.00, 399.00, NA, NA, 10.00, 425.…
+$ Gender                &lt;chr&gt; "M", "F", "M", "M", "F", "F", "M", "F", "F", "M"…
+$ q1                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 4, 3, 5, NA,…
+$ q2                    &lt;dbl&gt; 4, 4, 4, 5, 3, NA, 5, 3, 3, NA, NA, 5, 3, 3, NA,…
+$ q3                    &lt;dbl&gt; 4, 3, 4, 3, 3, NA, 3, 3, 3, NA, NA, 3, 3, 5, NA,…
+$ q4                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 5, 3, 5, NA,…
+$ q5                    &lt;dbl&gt; 5, 4, 5, 5, 4, NA, 5, 3, 4, NA, NA, 5, 4, 5, NA,…
+$ q6                    &lt;dbl&gt; 5, 4, 4, 5, 4, NA, 5, 4, 3, NA, NA, 5, 3, 5, NA,…
+$ q7                    &lt;dbl&gt; 5, 4, 4, 4, 4, NA, 4, 3, 3, NA, NA, 5, 3, 5, NA,…
+$ q8                    &lt;dbl&gt; 5, 5, 5, 5, 4, NA, 5, 3, 4, NA, NA, 4, 3, 5, NA,…
+$ q9                    &lt;dbl&gt; 4, 4, 3, 5, NA, NA, 5, 3, 2, NA, NA, 5, 2, 2, NA…
+$ q10                   &lt;dbl&gt; 5, 4, 5, 5, 3, NA, 5, 3, 5, NA, NA, 4, 4, 5, NA,…
+$ TimeSpent             &lt;dbl&gt; 1555.1667, 1382.7001, 860.4335, 1598.6166, 1481.…
+$ TimeSpent_hours       &lt;dbl&gt; 25.91944500, 23.04500167, 14.34055833, 26.643610…
+$ TimeSpent_std         &lt;dbl&gt; -0.18051496, -0.30780313, -0.69325954, -0.148446…
+$ int                   &lt;dbl&gt; 5.0, 4.2, 5.0, 5.0, 3.8, 4.6, 5.0, 3.0, 4.2, NA,…
+$ pc                    &lt;dbl&gt; 4.50, 3.50, 4.00, 3.50, 3.50, 4.00, 3.50, 3.00, …
+$ uv                    &lt;dbl&gt; 4.333333, 4.000000, 3.666667, 5.000000, 3.500000…</code></pre>
+</div>
+</div>
+<p>Filter the sci_classes data for the following subjects:</p>
+<ul>
+<li><p>BioA</p></li>
+<li><p>PhysA</p></li>
+<li><p>OcnA</p></li>
+<li><p>Assign to a new object with a different name.</p></li>
+<li><p>Use the summary() function to examine your data frame.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>selected_subjects <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(subject <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"BioA"</span>, <span class="st">"PhysA"</span>, <span class="st">"OcnA"</span>))</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(selected_subjects)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   student_id     course_id         total_points_possible total_points_earned
+ Min.   :44638   Length:219         Min.   :  898         Min.   :  721      
+ 1st Qu.:85446   Class :character   1st Qu.: 2924         1st Qu.: 2196      
+ Median :88703   Mode  :character   Median : 3682         Median : 2830      
+ Mean   :85846                      Mean   : 4396         Mean   : 3370      
+ 3rd Qu.:92742                      3rd Qu.: 5051         3rd Qu.: 3892      
+ Max.   :97386                      Max.   :15092         Max.   :12208      
+                                                                             
+ percentage_earned   subject            semester           section         
+ Min.   :0.4956    Length:219         Length:219         Length:219        
+ 1st Qu.:0.7072    Class :character   Class :character   Class :character  
+ Median :0.7776    Mode  :character   Mode  :character   Mode  :character  
+ Mean   :0.7637                                                            
+ 3rd Qu.:0.8314                                                            
+ Max.   :0.9010                                                            
+                                                                           
+ Gradebook_Item     Grade_Category FinalGradeCEMS  Points_Possible 
+ Length:219         Mode:logical   Min.   : 0.00   Min.   :  5.00  
+ Class :character   NA's:219       1st Qu.:68.30   1st Qu.: 10.00  
+ Mode  :character                  Median :83.20   Median : 10.00  
+                                   Mean   :74.91   Mean   : 77.36  
+                                   3rd Qu.:93.03   3rd Qu.: 30.00  
+                                   Max.   :99.76   Max.   :935.00  
+                                   NA's   :9                       
+ Points_Earned       Gender                q1              q2       
+ Min.   :  0.00   Length:219         Min.   :1.000   Min.   :2.000  
+ 1st Qu.:  7.00   Class :character   1st Qu.:4.000   1st Qu.:3.000  
+ Median : 10.00   Mode  :character   Median :4.000   Median :4.000  
+ Mean   : 72.23                      Mean   :4.261   Mean   :3.623  
+ 3rd Qu.: 27.38                      3rd Qu.:5.000   3rd Qu.:4.000  
+ Max.   :651.20                      Max.   :5.000   Max.   :5.000  
+ NA's   :36                          NA's   :35      NA's   :36     
+       q3              q4              q5              q6       
+ Min.   :1.000   Min.   :1.000   Min.   :2.000   Min.   :1.000  
+ 1st Qu.:3.000   1st Qu.:4.000   1st Qu.:4.000   1st Qu.:4.000  
+ Median :3.000   Median :4.000   Median :4.000   Median :4.000  
+ Mean   :3.332   Mean   :4.262   Mean   :4.187   Mean   :4.033  
+ 3rd Qu.:4.000   3rd Qu.:5.000   3rd Qu.:5.000   3rd Qu.:5.000  
+ Max.   :5.000   Max.   :5.000   Max.   :5.000   Max.   :5.000  
+ NA's   :35      NA's   :36      NA's   :37      NA's   :37     
+       q7              q8              q9             q10       
+ Min.   :2.000   Min.   :1.000   Min.   :1.000   Min.   :1.000  
+ 1st Qu.:3.000   1st Qu.:4.000   1st Qu.:3.000   1st Qu.:4.000  
+ Median :4.000   Median :4.000   Median :4.000   Median :4.000  
+ Mean   :3.899   Mean   :4.256   Mean   :3.486   Mean   :4.028  
+ 3rd Qu.:4.000   3rd Qu.:5.000   3rd Qu.:4.000   3rd Qu.:5.000  
+ Max.   :5.000   Max.   :5.000   Max.   :5.000   Max.   :5.000  
+ NA's   :40      NA's   :39      NA's   :40      NA's   :38     
+   TimeSpent         TimeSpent_hours     TimeSpent_std           int       
+ Min.   :   0.5833   Min.   :9.722e-03   Min.   :-1.32787   Min.   :2.000  
+ 1st Qu.: 647.8042   1st Qu.:1.080e+01   1st Qu.:-0.85019   1st Qu.:3.800  
+ Median :1455.0584   Median :2.425e+01   Median :-0.25440   Median :4.200  
+ Mean   :1681.1068   Mean   :2.802e+01   Mean   :-0.08757   Mean   :4.202  
+ 3rd Qu.:2273.3585   3rd Qu.:3.789e+01   3rd Qu.: 0.34954   3rd Qu.:4.700  
+ Max.   :8870.8833   Max.   :1.478e+02   Max.   : 5.21882   Max.   :5.000  
+ NA's   :1           NA's   :1           NA's   :1          NA's   :19     
+       pc              uv       
+ Min.   :2.000   Min.   :1.333  
+ 1st Qu.:3.000   1st Qu.:3.333  
+ Median :3.500   Median :3.833  
+ Mean   :3.597   Mean   :3.730  
+ 3rd Qu.:4.000   3rd Qu.:4.028  
+ Max.   :5.000   Max.   :5.000  
+ NA's   :19      NA's   :19     </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="arrange-function" class="level3">
+<h3 class="anchored" data-anchor-id="arrange-function">Arrange () Function</h3>
+<p>Let’s recall how we were using the arrange () function for our dataset.</p>
+<ul>
+<li><p>Arrange sci_classes by subject subject then&nbsp;</p></li>
+<li><p>percentage_earned in descending order.</p></li>
+<li><p>Assign to a new object.</p></li>
+<li><p>Use the str() function to examine your data frame.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>arranged_data <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(subject, <span class="fu">desc</span>(percentage_earned))</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(arranged_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>spc_tbl_ [603 × 30] (S3: spec_tbl_df/tbl_df/tbl/data.frame)
+ $ student_id           : num [1:603] 70192 86488 96690 91175 86267 ...
+ $ course_id            : chr [1:603] "AnPhA-S116-02" "AnPhA-S116-01" "AnPhA-S216-01" "AnPhA-S116-02" ...
+ $ total_points_possible: num [1:603] 1936 3342 4804 3199 3045 ...
+ $ total_points_earned  : num [1:603] 1763 3033 4309 2867 2705 ...
+ $ percentage_earned    : num [1:603] 0.911 0.908 0.897 0.896 0.888 ...
+ $ subject              : chr [1:603] "AnPhA" "AnPhA" "AnPhA" "AnPhA" ...
+ $ semester             : chr [1:603] "S116" "S116" "S216" "S116" ...
+ $ section              : chr [1:603] "02" "01" "01" "02" ...
+ $ Gradebook_Item       : chr [1:603] "POINTS EARNED &amp; TOTAL COURSE POINTS" "POINTS EARNED &amp; TOTAL COURSE POINTS" "POINTS EARNED &amp; TOTAL COURSE POINTS" "POINTS EARNED &amp; TOTAL COURSE POINTS" ...
+ $ Grade_Category       : logi [1:603] NA NA NA NA NA NA ...
+ $ FinalGradeCEMS       : num [1:603] 96 87.4 64.8 82.2 35.1 ...
+ $ Points_Possible      : num [1:603] 10 28 10 5 50 15 10 10 353 460 ...
+ $ Points_Earned        : num [1:603] 7 26 3 5 50 11 8 10 330 452 ...
+ $ Gender               : chr [1:603] "F" "M" "F" "F" ...
+ $ q1                   : num [1:603] 4 4 4 5 5 4 5 4 NA NA ...
+ $ q2                   : num [1:603] 3 4 3 3 5 2 4 4 NA NA ...
+ $ q3                   : num [1:603] 3 2 2 3 3 3 4 3 NA NA ...
+ $ q4                   : num [1:603] 4 3 5 5 5 4 5 4 NA NA ...
+ $ q5                   : num [1:603] 4 3 4 5 5 4 5 4 NA NA ...
+ $ q6                   : num [1:603] 3 3 4 4 5 3 5 4 NA NA ...
+ $ q7                   : num [1:603] 3 3 3 3 4 4 5 4 NA NA ...
+ $ q8                   : num [1:603] 5 2 4 5 5 4 4 4 NA NA ...
+ $ q9                   : num [1:603] 2 3 3 3 5 1 4 4 NA NA ...
+ $ q10                  : num [1:603] 5 3 2 5 5 2 5 4 NA NA ...
+ $ TimeSpent            : num [1:603] 1537 3600 1970 1315 406 ...
+ $ TimeSpent_hours      : num [1:603] 25.62 60 32.83 21.92 6.77 ...
+ $ TimeSpent_std        : num [1:603] -0.194 1.328 0.125 -0.358 -1.029 ...
+ $ int                  : num [1:603] 4.4 3 3.8 5 5 3.9 4.6 4 4.8 4.6 ...
+ $ pc                   : num [1:603] 3 2.5 2.5 3 3.5 3.5 3.75 3.5 3.5 4.5 ...
+ $ uv                   : num [1:603] 2.67 3.33 3.33 3.33 5 ...
+ - attr(*, "spec")=
+  .. cols(
+  ..   student_id = col_double(),
+  ..   course_id = col_character(),
+  ..   total_points_possible = col_double(),
+  ..   total_points_earned = col_double(),
+  ..   percentage_earned = col_double(),
+  ..   subject = col_character(),
+  ..   semester = col_character(),
+  ..   section = col_character(),
+  ..   Gradebook_Item = col_character(),
+  ..   Grade_Category = col_logical(),
+  ..   FinalGradeCEMS = col_double(),
+  ..   Points_Possible = col_double(),
+  ..   Points_Earned = col_double(),
+  ..   Gender = col_character(),
+  ..   q1 = col_double(),
+  ..   q2 = col_double(),
+  ..   q3 = col_double(),
+  ..   q4 = col_double(),
+  ..   q5 = col_double(),
+  ..   q6 = col_double(),
+  ..   q7 = col_double(),
+  ..   q8 = col_double(),
+  ..   q9 = col_double(),
+  ..   q10 = col_double(),
+  ..   TimeSpent = col_double(),
+  ..   TimeSpent_hours = col_double(),
+  ..   TimeSpent_std = col_double(),
+  ..   int = col_double(),
+  ..   pc = col_double(),
+  ..   uv = col_double()
+  .. )
+ - attr(*, "problems")=&lt;externalptr&gt; </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="pipe-operator" class="level2">
+<h2 class="anchored" data-anchor-id="pipe-operator">%&gt;% Pipe Operator</h2>
+<p>Using sci_classes data and the %&gt;% pipe operator:</p>
+<ul>
+<li><p>Select subject, section, time spent in hours and final course grade.</p></li>
+<li><p>Filter for students in OcnA courses with grades greater than or equal to 60.</p></li>
+<li><p>Arrange grades by section in descending order.</p></li>
+<li><p>Assign to a new object.</p></li>
+</ul>
+<p>Examine the contents using a method of your choosing.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>pipe_data <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(subject, section, TimeSpent, FinalGradeCEMS) <span class="sc">%&gt;%</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(FinalGradeCEMS <span class="sc">&gt;=</span> <span class="dv">60</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(section))</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pipe_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  subject section TimeSpent FinalGradeCEMS
+  &lt;chr&gt;   &lt;chr&gt;       &lt;dbl&gt;          &lt;dbl&gt;
+1 FrScA   04          2673.           93.2
+2 FrScA   04          1283.           86.2
+3 FrScA   04           501.           91.5
+4 FrScA   04          4324.           83.2
+5 FrScA   04          1661.           92.6
+6 FrScA   04          3869.           96.2</code></pre>
+</div>
+</div>
+<section id="deriving-info-with-dplyr" class="level3">
+<h3 class="anchored" data-anchor-id="deriving-info-with-dplyr">Deriving info with dplyr</h3>
+<p>We will practice summarise () and group_by () functions now.</p>
+</section>
+<section id="summarise-function" class="level3">
+<h3 class="anchored" data-anchor-id="summarise-function">Summarise () Function</h3>
+<p>Using sci_classes data and the summarise() function:</p>
+<ul>
+<li><p>Get a distinct count of course ids.</p></li>
+<li><p>Use the %&gt;% operator</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">distinct_courses =</span> <span class="fu">n_distinct</span>(course_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  distinct_courses
+             &lt;int&gt;
+1               26</code></pre>
+</div>
+</div>
+<ul>
+<li><p>Get a distinct count of course ids.</p></li>
+<li><p>Use the |&gt; operator</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>sci_classes <span class="sc">|&gt;</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">distinct_courses =</span> <span class="fu">n_distinct</span>(course_id))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  distinct_courses
+             &lt;int&gt;
+1               26</code></pre>
+</div>
+</div>
+</section>
+<section id="group_by-function" class="level3">
+<h3 class="anchored" data-anchor-id="group_by-function">Group_by () Function</h3>
+<p>Using the sci_classes data and the pipe operator.</p>
+<ul>
+<li><p>Filter final grades to remove NAs.</p></li>
+<li><p>Group your data by subject and gender.</p></li>
+<li><p>Summarise your data to calculate the following stats:</p></li>
+<li><p>total number of students</p></li>
+<li><p>mean final grade</p></li>
+<li><p>mean time spent in the course</p></li>
+<li><p>Assign to a new object</p></li>
+<li><p>Examine the contents using a method of your choosing.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>summary_by_subject <span class="ot">&lt;-</span> sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(FinalGradeCEMS)) <span class="sc">%&gt;%</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(subject) <span class="sc">%&gt;%</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">student_count =</span> <span class="fu">n</span>(),</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_final_grade =</span> <span class="fu">mean</span>(FinalGradeCEMS),</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_time_spent =</span> <span class="fu">mean</span>(TimeSpent)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>summary_by_subject</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 4
+  subject student_count mean_final_grade mean_time_spent
+  &lt;chr&gt;           &lt;int&gt;            &lt;dbl&gt;           &lt;dbl&gt;
+1 AnPhA             138             75.1           2487.
+2 BioA               41             65.1           1307.
+3 FrScA             225             80.6           1620.
+4 OcnA              105             73.4           2096.
+5 PhysA              64             83.7           1442.</code></pre>
+</div>
+</div>
+</section>
+<section id="mutate-function" class="level3">
+<h3 class="anchored" data-anchor-id="mutate-function">Mutate () Function</h3>
+<p>Replace the dashed lines in the following code to;</p>
+<ul>
+<li><p>Create a new variable called score that is the product of percentage earned and 100</p></li>
+<li><p>Create a faceted scatter plot with hours spent in the course on the x-axis, score on the y-axis, and point colored by gender.</p></li>
+<li><p>Include an alpha value to your graph.</p></li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>sci_classes <span class="sc">%&gt;%</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">score =</span> percentage_earned <span class="sc">*</span> FinalGradeCEMS) <span class="sc">%&gt;%</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> TimeSpent, <span class="at">y =</span> score, <span class="at">color =</span> Gender)) <span class="sc">+</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="final-step" class="level2">
+<h2 class="anchored" data-anchor-id="final-step">Final Step:</h2>
+<p>You are almost done, all you need to is to render your file and publish it in one of the following platform.</p>
+<section id="your-turn-6" class="level4">
+<h4 class="anchored" data-anchor-id="your-turn-6"><u><strong>Your Turn:</strong></u></h4>
+<p><strong>Render File:</strong> For now, we will wrap up this work by converting our work into a webpage that can be used to communicate your learning and demonstrate some of your new R skills. To do so, you will need to “render” your document by clicking the Render button in the menu bar at that the top of this file. This will do two things; it will:</p>
+<ol type="1">
+<li><p>check through all your code for any errors; and,</p></li>
+<li><p>create a file in your directory that you can use to share you work through <a href="https://posit.cloud/learn/guide#publish-from-cloud">Posit Cloud</a>, <a href="https://rpubs.com" title="RPubs">RPubs</a> , <a href="https://pages.github.com" title="GitHub Pages">GitHub Pages</a>, <a href="https://quartopub.com" title="Quarto Pub">Quarto Pub</a>, or other methods.</p></li>
+<li><p>Submit your link to the Blackboard!</p></li>
+</ol>
+<p>Now that you’ve finished your Rtutorial study, scroll back to the very top of this Quarto Document and change the author: “YOUR NAME HERE” to your actual name surrounded by quotation marks like so: author: “Dr.&nbsp;Cansu Tatar”.</p>
+</section>
+<section id="section" class="level4">
+<h4 class="anchored" data-anchor-id="section"></h4>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
